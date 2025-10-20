@@ -54,3 +54,27 @@ app.post("/api/login", async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+// Fraction Addition Route
+app.post("/api/add", (req, res) => {
+  const { num1, den1, num2, den2 } = req.body;
+
+  if (!num1 || !den1 || !num2 || !den2) {
+    return res.status(400).json({ error: "All fraction fields are required" });
+  }
+
+  // Calculate result
+  const numerator = num1 * den2 + num2 * den1;
+  const denominator = den1 * den2;
+
+  // Simplify fraction
+  const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+  const commonDivisor = gcd(numerator, denominator);
+
+  res.json({
+    numerator: numerator / commonDivisor,
+    denominator: denominator / commonDivisor
+  });
+});
+app.use(cors({
+  origin: "https://fraction-visualizer-abrz.vercel.app" // your frontend URL
+}));

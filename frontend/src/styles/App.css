@@ -280,3 +280,24 @@ input:focus {
 .chart-container {
   margin-top: 30px;
 }
+.explore-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.explore-btn {
+  text-decoration: none;
+  color: white;
+  background: #0077ff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.explore-btn:hover {
+  background: #0055cc;
+}

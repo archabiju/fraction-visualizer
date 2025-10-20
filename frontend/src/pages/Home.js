@@ -8,17 +8,17 @@ const Home = () => {
     { 
       title: "Fraction → Decimal", 
       description: "Convert fractions to decimals instantly.", 
-      path: "./FractionOperations",
+      path: "./Fraction",
       color: "#6C5CE7" 
     },
     { 
       title: "Decimal → Fraction", 
       description: "Convert decimals to fractions easily.", 
-      path: "./DecimalConversion", 
+      path: "./decimal", 
       color: "#00B894" 
     },
     { 
-      title: "Fraction Comparison", 
+      title: "Comparison", 
       description: "Compare fractions visually using number line & chart.", 
       path: "/comparison", 
       color: "#FF7675" 

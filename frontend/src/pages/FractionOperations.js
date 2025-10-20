@@ -139,6 +139,20 @@ const FractionOperations = () => {
             Result: {result.numerator}/{result.denominator} ≈ {(result.numerator / result.denominator).toFixed(2)}
           </p>
         )}
+                {/* Draggable Numbers */}
+        <div style={{ textAlign: "center", marginTop: "30px" }}>
+          <h3>Interactive Numerators/Denominators</h3>
+          <p>Drag numbers into the fraction inputs:</p>
+          <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "10px", marginTop: "10px" }}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <DraggableNumber key={n} value={n} type="num1" />
+            ))}
+            {[6, 7, 8, 9, 10].map((n) => (
+              <DraggableNumber key={"d" + n} value={n} type="den1" />
+            ))}
+          </div>
+        </div>
+
 
         {/* Charts Side by Side */}
         <div style={{ display: "flex", justifyContent: "space-around", gap: "30px", flexWrap: "wrap", marginTop: "30px" }}>
@@ -171,19 +185,6 @@ const FractionOperations = () => {
           </div>
         </div>
 
-        {/* Draggable Numbers */}
-        <div style={{ textAlign: "center", marginTop: "30px" }}>
-          <h3>Interactive Numerators/Denominators</h3>
-          <p>Drag numbers into the fraction inputs:</p>
-          <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "10px", marginTop: "10px" }}>
-            {[1, 2, 3, 4, 5].map((n) => (
-              <DraggableNumber key={n} value={n} type="num1" />
-            ))}
-            {[6, 7, 8, 9, 10].map((n) => (
-              <DraggableNumber key={"d" + n} value={n} type="den1" />
-            ))}
-          </div>
-        </div>
       </section>
     </DndProvider>
   );
